@@ -1,0 +1,44 @@
+const mongoose=require("mongoose")
+const userSchema=new mongoose.Schema({
+    firstname:{
+        required:true,
+        type:String,
+        trim:true
+    },
+    lastname:{
+        required:true,
+        type:String,
+        trim:true,
+    },
+    email:{
+        required:true,
+        type:String,
+        trim:true,
+    },
+    password:{
+        type:String,
+        required:true,
+    },
+    books:[
+        {
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"books"
+        }
+    ],
+    favourite_book:[
+        {
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"books"
+        }
+    ],
+    resetPasswordExpires:{
+        type:Date
+    },
+    token:{
+        type:String
+    },
+    image:{
+        type:String
+    }
+},{timestamps:true})
+module.exports=mongoose.model("user",userSchema)
